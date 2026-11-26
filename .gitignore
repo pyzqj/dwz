@@ -36,3 +36,6 @@ pnpm-debug.log*
 .edgeone/
 test/temp/
 .system_generated/
+
+# pnpm local lockfile
+pnpm-lock.yaml
