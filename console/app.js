@@ -12,6 +12,7 @@ const STATE = {
   qunList: [],
   blobList: [],
   currentQunId: null,
+  currentBlobKey: null,
   newQunSubcodes: [], // Temp subcodes during creation
 };
 
@@ -1268,23 +1269,114 @@ function renderBlobGallery(list) {
       flex-direction: column;
     `;
 
-    card.innerHTML = `
-      <div style="height: 160px; background: #f8fafc; display: flex; align-items: center; justify-content: center; overflow: hidden; border-bottom: 1px solid #f1f5f9;">
-        <img src="${fullUrl}" style="max-height: 100%; max-width: 100%; object-fit: contain;" onerror="this.src='/static/img/noData.png'">
-      </div>
-      <div style="padding: 12px; flex: 1; display: flex; flex-direction: column; justify-content: space-between;">
-        <div style="font-size: 11px; color: var(--text-muted); word-break: break-all; margin-bottom: 8px;">
-          ${item.key}
-          <div style="color: #94a3b8; font-size: 10px; margin-top: 2px;">存储桶: ${item.storeName || 'dwz-blob'}</div>
-        </div>
-        <div style="display: flex; gap: 6px; justify-content: flex-end;">
-          <button class="btn btn-secondary btn-sm" onclick="copyText('${fullUrl}')">复制链接</button>
-          <button class="btn btn-danger btn-sm" onclick="deleteBlobItem('${item.key}')">删除</button>
-        </div>
-      </div>
-    `;
+    const thumbBox = document.createElement("div");
+    thumbBox.style.cssText = "height: 160px; background: #f8fafc; display: flex; align-items: center; justify-content: center; overflow: hidden; border-bottom: 1px solid #f1f5f9; cursor: zoom-in;";
+    thumbBox.title = "点击放大查看";
+    const img = document.createElement("img");
+    img.src = fullUrl;
+    img.alt = item.key;
+    img.style.cssText = "max-height: 100%; max-width: 100%; object-fit: contain; transition: transform 0.2s ease;";
+    img.addEventListener("mouseenter", () => { img.style.transform = "scale(1.04)"; });
+    img.addEventListener("mouseleave", () => { img.style.transform = "scale(1)"; });
+    img.addEventListener("error", () => {
+      img.onerror = null;
+      img.src = "/static/img/noData.png";
+    });
+    thumbBox.addEventListener("click", () => openBlobLightbox(fullUrl, item.key, item.note));
+    thumbBox.appendChild(img);
+
+    const info = document.createElement("div");
+    info.style.cssText = "padding: 12px; flex: 1; display: flex; flex-direction: column; justify-content: space-between;";
+
+    const meta = document.createElement("div");
+    meta.style.cssText = "font-size: 11px; color: var(--text-muted); word-break: break-all; margin-bottom: 8px;";
+    meta.textContent = item.key;
+    const store = document.createElement("div");
+    store.style.cssText = "color: #94a3b8; font-size: 10px; margin-top: 2px;";
+    store.textContent = `存储桶: ${item.storeName || "dwz-blob"}`;
+    meta.appendChild(store);
+
+    const noteEl = document.createElement("div");
+    noteEl.style.cssText = `font-size: 12px; line-height: 1.5; margin-bottom: 8px; padding: 6px 8px; border-radius: 6px; white-space: pre-wrap; word-break: break-word; ${item.note ? "background: #fffbeb; color: #92400e; border: 1px solid #fde68a;" : "color: #cbd5e1;"}`;
+    noteEl.textContent = item.note || "暂无备注";
+    noteEl.title = item.note || "";
+
+    const actions = document.createElement("div");
+    actions.style.cssText = "display: flex; gap: 6px; justify-content: flex-end; flex-wrap: wrap;";
+
+    const noteBtn = document.createElement("button");
+    noteBtn.className = "btn btn-secondary btn-sm";
+    noteBtn.textContent = item.note ? "📝 编辑备注" : "📝 备注";
+    noteBtn.addEventListener("click", () => openBlobNoteModal(item.key));
+
+    const copyBtn = document.createElement("button");
+    copyBtn.className = "btn btn-secondary btn-sm";
+    copyBtn.textContent = "复制链接";
+    copyBtn.addEventListener("click", () => copyText(fullUrl));
+
+    const delBtn = document.createElement("button");
+    delBtn.className = "btn btn-danger btn-sm";
+    delBtn.textContent = "删除";
+    delBtn.addEventListener("click", () => deleteBlobItem(item.key));
+
+    actions.appendChild(noteBtn);
+    actions.appendChild(copyBtn);
+    actions.appendChild(delBtn);
+
+    info.appendChild(meta);
+    info.appendChild(noteEl);
+    info.appendChild(actions);
+    card.appendChild(thumbBox);
+    card.appendChild(info);
     container.appendChild(card);
   });
+}
+
+function openBlobLightbox(url, key, note) {
+  const box = document.getElementById("blobLightbox");
+  if (!box) return;
+  document.getElementById("blobLightboxImg").src = url;
+  document.getElementById("blobLightboxCaption").textContent = key || "";
+  const noteEl = document.getElementById("blobLightboxNote");
+  noteEl.textContent = note || "";
+  noteEl.style.display = note ? "block" : "none";
+  box.style.display = "flex";
+}
+
+function closeBlobLightbox() {
+  const box = document.getElementById("blobLightbox");
+  if (!box) return;
+  box.style.display = "none";
+  document.getElementById("blobLightboxImg").src = "";
+}
+
+function openBlobNoteModal(key) {
+  const item = (STATE.blobList || []).find((b) => b.key === key);
+  if (!item) return;
+  STATE.currentBlobKey = key;
+  document.getElementById("blobNoteKey").textContent = key;
+  document.getElementById("blobNoteInput").value = item.note || "";
+  document.getElementById("blobNoteModal").classList.add("show");
+  setTimeout(() => document.getElementById("blobNoteInput").focus(), 100);
+}
+
+async function saveBlobNote() {
+  const key = STATE.currentBlobKey;
+  if (!key) return;
+  const note = document.getElementById("blobNoteInput").value.trim();
+  const btn = document.getElementById("blobNoteSaveBtn");
+  if (btn) btn.disabled = true;
+  const res = await apiRequest("/api/blob/note", "POST", { key, note });
+  if (btn) btn.disabled = false;
+  if (res && res.code === 200) {
+    const item = (STATE.blobList || []).find((b) => b.key === key);
+    if (item) item.note = note;
+    closeModal("blobNoteModal");
+    showToast(res.msg || "备注已保存");
+    renderBlobGallery(STATE.blobList);
+  } else {
+    showToast(res?.msg || "保存备注失败", "error");
+  }
 }
 
 async function handleBlobUpload(e) {
@@ -1569,4 +1661,7 @@ window.addEventListener("DOMContentLoaded", () => {
   checkAuth();
   initBlobDropzone();
   initTableScrollDrag();
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeBlobLightbox();
+  });
 });

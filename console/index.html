@@ -304,7 +304,7 @@
           <div class="section-header">
             <div>
               <h3 class="section-title">🖼️ 素材库 (云存储全盘托管)</h3>
-              <p style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">展示存储桶中所有已上传的图片对象，点击卡片可快速预览或一键复制直链</p>
+              <p style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">展示存储桶中所有已上传的图片对象，点击图片可放大预览，支持为素材添加备注或一键复制直链</p>
             </div>
             <button class="btn btn-primary" onclick="document.getElementById('blobFileInput').click()">+ 上传新图片</button>
           </div>
@@ -719,6 +719,33 @@
         </div>
       </div>
     </div>
+  </div>
+
+  <!-- Modal: Blob Note -->
+  <div class="modal-backdrop" id="blobNoteModal">
+    <div class="modal-card" style="max-width: 460px;">
+      <div class="modal-header">
+        <h3 style="font-size: 16px; font-weight: 700;">📝 素材备注</h3>
+        <button class="modal-close" onclick="closeModal('blobNoteModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p id="blobNoteKey" style="font-size: 12px; color: var(--text-muted); word-break: break-all; margin-bottom: 10px;"></p>
+        <textarea id="blobNoteInput" class="form-input" rows="5" maxlength="500" placeholder="例如：首页轮播图 / 活动 A 海报，可注明使用位置或有效期" style="resize: vertical; font-family: inherit; line-height: 1.6;"></textarea>
+        <p style="font-size: 11px; color: var(--text-muted); margin-top: 8px;">留空保存可清除备注</p>
+      </div>
+      <div class="modal-footer" style="justify-content: flex-end; gap: 10px;">
+        <button type="button" class="btn btn-secondary" onclick="closeModal('blobNoteModal')">取消</button>
+        <button type="button" class="btn btn-primary" id="blobNoteSaveBtn" onclick="saveBlobNote()">保存备注</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lightbox: Blob Image Preview -->
+  <div id="blobLightbox" onclick="if (event.target === this) closeBlobLightbox()" style="display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.9); z-index: 1200; padding: 40px 20px 28px; flex-direction: column; align-items: center; justify-content: center; gap: 12px;">
+    <button class="btn btn-secondary btn-sm" style="position: absolute; top: 14px; right: 14px; background: rgba(255, 255, 255, 0.15); color: #fff; border-color: rgba(255, 255, 255, 0.3);" onclick="closeBlobLightbox()">✕ 关闭</button>
+    <img id="blobLightboxImg" src="" alt="素材预览" style="max-width: 100%; max-height: 80vh; object-fit: contain; border-radius: 8px; background: #fff; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);">
+    <div id="blobLightboxCaption" style="color: #e2e8f0; font-size: 12px; word-break: break-all; text-align: center; max-width: 90%;"></div>
+    <div id="blobLightboxNote" style="display: none; color: #fde68a; font-size: 13px; line-height: 1.6; max-width: 640px; text-align: center; white-space: pre-wrap; word-break: break-word;"></div>
   </div>
 
   <script src="/console/app.js"></script>

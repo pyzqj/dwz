@@ -802,6 +802,7 @@ export default async function onRequest(context) {
   if (path === "/blob/list" && method === "GET") {
     try {
       const blobs = await getAllBlobs();
+      const notes = (await kv.getJSON("blob_notes")) || {};
       return jsonResponse({
         code: 200,
         data: blobs.map((b) => ({
@@ -810,10 +811,26 @@ export default async function onRequest(context) {
           storeName: b.storeName,
           size: b.size,
           etag: b.etag,
+          note: notes[b.key] || "",
         })),
       });
     } catch (err) {
       return jsonResponse({ code: 500, msg: "获取素材列表失败: " + err.message }, 500);
+    }
+  }
+
+  if (path === "/blob/note" && method === "POST") {
+    try {
+      const { key, note } = await request.json();
+      if (!key) return jsonResponse({ code: 400, msg: "缺少素材 key" }, 400);
+      const notes = (await kv.getJSON("blob_notes")) || {};
+      const text = typeof note === "string" ? note.trim() : "";
+      if (text) notes[key] = text;
+      else delete notes[key];
+      await kv.putJSON("blob_notes", notes);
+      return jsonResponse({ code: 200, msg: text ? "备注已保存" : "备注已清除" });
+    } catch (err) {
+      return jsonResponse({ code: 500, msg: "保存备注失败: " + err.message }, 500);
     }
   }
 
@@ -822,6 +839,11 @@ export default async function onRequest(context) {
       const { key } = await request.json();
       if (!key) return jsonResponse({ code: 400, msg: "缺少素材 key" }, 400);
       await blob.delete(key);
+      const notes = (await kv.getJSON("blob_notes")) || {};
+      if (notes[key]) {
+        delete notes[key];
+        await kv.putJSON("blob_notes", notes);
+      }
       return jsonResponse({ code: 200, msg: "素材删除成功" });
     } catch (err) {
       return jsonResponse({ code: 500, msg: "删除失败: " + err.message }, 500);
