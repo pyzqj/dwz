@@ -370,7 +370,7 @@ function renderDwzTable(list) {
   if (!list || list.length === 0) {
     tbody.innerHTML = `<tr><td colspan="7" class="empty-state"><div class="empty-icon">🔗</div><p>暂无短网址，直接在上方输入框粘贴长链接即可生成</p></td></tr>`;
     if (mobileContainer) {
-      mobileContainer.innerHTML = `<div class="empty-state" style="padding: 24px; background: #fff; border-radius: 12px; border: 1px solid var(--border-color);"><p>暂无短网址，直接在上方输入框粘贴长链接即可生成</p></div>`;
+      mobileContainer.innerHTML = `<div class="empty-state" style="padding: 32px 24px; background: #fff; border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);"><p>暂无短网址，直接在上方输入框粘贴长链接即可生成</p></div>`;
     }
     return;
   }
@@ -391,7 +391,7 @@ function renderDwzTable(list) {
       </td>
       <td style="min-width: 160px;">
         <div style="display: flex; align-items: center; gap: 6px;">
-          <code style="background: #f1f5f9; padding: 4px 7px; border-radius: 6px; font-weight: 700; font-size: 13px;">${item.key}</code>
+          <code style="background: var(--primary-light); color: var(--primary); padding: 5px 12px; border-radius: 999px; font-weight: 700; font-size: 13px;">${item.key}</code>
           <button class="btn btn-secondary btn-sm" onclick="copyText('${fullShortUrl}')" title="复制短链接">📋 复制</button>
         </div>
       </td>
@@ -621,7 +621,7 @@ function renderQunTable(list) {
   if (!list || list.length === 0) {
     tbody.innerHTML = `<tr><td colspan="6" class="empty-state"><div class="empty-icon">👥</div><p>暂无群活码，点击右上角【+ 新建群活码】一步完成配置</p></td></tr>`;
     if (mobileContainer) {
-      mobileContainer.innerHTML = `<div class="empty-state" style="padding: 24px; background: #fff; border-radius: 12px; border: 1px solid var(--border-color);"><p>暂无群活码，点击右上角【+ 新建群活码】一步完成配置</p></div>`;
+      mobileContainer.innerHTML = `<div class="empty-state" style="padding: 32px 24px; background: #fff; border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);"><p>暂无群活码，点击右上角【+ 新建群活码】一步完成配置</p></div>`;
     }
     return;
   }
@@ -1067,7 +1067,7 @@ function renderExistingZimaList(zimaList) {
             <span>进群进度 (${pv}/${max} 人)</span>
             <span style="font-weight: 700; color: ${isFull ? 'var(--danger)' : 'var(--primary)'};">${percent}%</span>
           </div>
-          <div style="width: 100%; background: #e2e8f0; height: 8px; border-radius: 4px; overflow: hidden; margin-bottom: 6px;">
+          <div style="width: 100%; background: #eef2f7; height: 8px; border-radius: 999px; overflow: hidden; margin-bottom: 6px;">
             <div style="width: ${percent}%; height: 100%; background: ${isFull ? "var(--danger)" : "var(--primary)"}; border-radius: 4px;"></div>
           </div>
           <div style="font-size: 11px; color: var(--text-muted);">
@@ -1261,16 +1261,24 @@ function renderBlobGallery(list) {
     const card = document.createElement("div");
     card.style.cssText = `
       background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-md);
+      border-radius: var(--radius-lg);
       overflow: hidden;
-      box-shadow: var(--shadow-sm);
+      box-shadow: var(--shadow-md);
       display: flex;
       flex-direction: column;
+      transition: transform 0.4s ease-in-out, box-shadow 0.4s ease-in-out;
     `;
+    card.addEventListener("mouseenter", () => {
+      card.style.transform = "translateY(-8px)";
+      card.style.boxShadow = "0 24px 48px rgba(99, 102, 241, 0.2)";
+    });
+    card.addEventListener("mouseleave", () => {
+      card.style.transform = "translateY(0)";
+      card.style.boxShadow = "0 12px 32px rgba(148, 163, 184, 0.25)";
+    });
 
     const thumbBox = document.createElement("div");
-    thumbBox.style.cssText = "height: 160px; background: #f8fafc; display: flex; align-items: center; justify-content: center; overflow: hidden; border-bottom: 1px solid #f1f5f9; cursor: zoom-in;";
+    thumbBox.style.cssText = "height: 168px; background: var(--bg-main); display: flex; align-items: center; justify-content: center; overflow: hidden; cursor: zoom-in;";
     thumbBox.title = "点击放大查看";
     const img = document.createElement("img");
     img.src = fullUrl;
@@ -1292,12 +1300,12 @@ function renderBlobGallery(list) {
     meta.style.cssText = "font-size: 11px; color: var(--text-muted); word-break: break-all; margin-bottom: 8px;";
     meta.textContent = item.key;
     const store = document.createElement("div");
-    store.style.cssText = "color: #94a3b8; font-size: 10px; margin-top: 2px;";
+    store.style.cssText = "color: var(--text-light); font-size: 10px; margin-top: 2px;";
     store.textContent = `存储桶: ${item.storeName || "dwz-blob"}`;
     meta.appendChild(store);
 
     const noteEl = document.createElement("div");
-    noteEl.style.cssText = `font-size: 12px; line-height: 1.5; margin-bottom: 8px; padding: 6px 8px; border-radius: 6px; white-space: pre-wrap; word-break: break-word; ${item.note ? "background: #fffbeb; color: #92400e; border: 1px solid #fde68a;" : "color: #cbd5e1;"}`;
+    noteEl.style.cssText = `font-size: 12px; line-height: 1.65; margin-bottom: 12px; padding: 10px 14px; border-radius: var(--radius-sm); white-space: pre-wrap; word-break: break-word; ${item.note ? "background: rgba(245, 158, 11, 0.12); color: #b45309;" : "color: var(--text-light);"}`;
     noteEl.textContent = item.note || "暂无备注";
     noteEl.title = item.note || "";
 

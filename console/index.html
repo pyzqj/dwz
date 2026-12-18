@@ -81,7 +81,7 @@
           <span class="icon">⚙️</span>
           <span>系统设置</span>
         </button>
-        <button class="nav-item" onclick="handleLogout()" style="color: #f87171; margin-top: 20px;">
+        <button class="nav-item" onclick="handleLogout()" style="color: var(--danger); margin-top: 20px;">
           <span class="icon">🚪</span>
           <span>退出登录</span>
         </button>
@@ -89,7 +89,7 @@
 
       <div class="sidebar-footer">
         <span>EdgeLink v3.3</span>
-        <button onclick="handleLogout()" style="background: none; border: none; color: #f87171; cursor: pointer; font-weight: 600;" title="退出登录">🚪 退出</button>
+        <button onclick="handleLogout()" style="background: none; border: none; color: var(--danger); cursor: pointer; font-weight: 600;" title="退出登录">🚪 退出</button>
       </div>
     </aside>
 
@@ -111,7 +111,7 @@
             <span id="headerUsername">admin</span>
           </div>
           <!-- Clear Prominent Logout Button -->
-          <button class="btn btn-secondary btn-sm" onclick="handleLogout()" style="color: var(--danger); border-color: #fecaca; background: #fff5f5; font-weight: 600;" title="退出当前登录">
+          <button class="btn btn-secondary btn-sm" onclick="handleLogout()" style="color: var(--danger); background: var(--danger-light); font-weight: 600;" title="退出当前登录">
             🚪 退出登录
           </button>
         </div>
@@ -174,7 +174,7 @@
           </div>
 
           <!-- Quick Actions and Guide Card -->
-          <div class="card-table" style="padding: 24px; margin-bottom: 24px;">
+          <div class="card-table" style="padding: 32px; margin-bottom: 32px;">
             <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 12px;">快捷入口</h3>
             <div style="display: flex; gap: 12px; flex-wrap: wrap;">
               <button class="btn btn-primary" onclick="openCreateDwzModal()">+ 高级新建短网址</button>
@@ -186,7 +186,7 @@
           </div>
 
           <!-- System Architecture Info -->
-          <div class="card-table" style="padding: 24px;">
+          <div class="card-table" style="padding: 32px;">
             <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 12px;">✨ 系统特性与运行说明</h3>
             <p style="font-size: 14px; color: var(--text-muted); line-height: 1.8;">
               1. <strong>高可用短网址</strong>：支持一键秒级生成、微信内环境专跳、手机浏览器防拦截以及 iOS / Android 设备精准分流。<br>
@@ -333,14 +333,14 @@
             </div>
           </div>
 
-          <div id="blobGalleryContainer" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px;">
+          <div id="blobGalleryContainer" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 24px;">
             <div class="empty-state" style="grid-column: 1/-1;"><p>正在读取素材库...</p></div>
           </div>
         </section>
 
         <!-- Tab 5: Open API Documentation -->
         <section class="tab-pane" id="tab-api">
-          <div class="card-table" style="padding: 28px; max-width: 900px; margin-bottom: 24px;">
+          <div class="card-table" style="padding: 32px; max-width: 900px; margin-bottom: 32px;">
             <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; flex-wrap: wrap; gap: 10px;">
               <div>
                 <h3 style="font-size: 18px; font-weight: 700;">⚡ 短网址开放 API 使用指南</h3>
@@ -352,10 +352,10 @@
             </div>
 
             <!-- API Key Card -->
-            <div style="background: #f8fafc; border: 1px solid var(--border-color); border-radius: 10px; padding: 16px; margin-bottom: 24px;">
-              <div style="font-size: 13px; font-weight: 600; color: var(--text-muted); margin-bottom: 6px;">您的永久专属 API Key：</div>
+            <div style="background: var(--bg-main); border-radius: var(--radius-md); padding: 20px; margin-bottom: 32px;">
+              <div style="font-size: 13px; font-weight: 600; color: var(--text-muted); margin-bottom: 8px;">您的永久专属 API Key：</div>
               <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
-                <code id="apiKeyDisplay" style="background: #e2e8f0; padding: 6px 12px; border-radius: 6px; font-weight: 700; font-size: 14px; color: var(--primary);">正在加载...</code>
+                <code id="apiKeyDisplay" style="background: var(--primary-light); padding: 8px 16px; border-radius: 999px; font-weight: 700; font-size: 14px; color: var(--primary);">正在加载...</code>
                 <button class="btn btn-primary btn-sm" onclick="copyText(document.getElementById('apiKeyDisplay').textContent)">📋 复制 Key</button>
               </div>
             </div>
@@ -403,11 +403,11 @@
         <!-- Tab 6: System Settings -->
         <section class="tab-pane" id="tab-settings">
           <!-- Public Access Strategy Card -->
-          <div class="card-table" style="max-width: 620px; padding: 28px; margin-bottom: 24px;">
+          <div class="card-table" style="max-width: 620px; padding: 32px; margin-bottom: 32px;">
             <h3 style="font-size: 18px; font-weight: 700; margin-bottom: 6px;">🌐 全局公开访问配置</h3>
             <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 18px;">配置访客在官网首页无需登录时可直接使用的功能</p>
 
-            <div style="display: flex; align-items: center; justify-content: space-between; padding: 16px; background: #f8fafc; border: 1px solid var(--border-color); border-radius: var(--radius-md); gap: 16px;">
+            <div style="display: flex; align-items: center; justify-content: space-between; padding: 20px; background: var(--bg-main); border-radius: var(--radius-md); gap: 16px;">
               <div>
                 <strong style="font-size: 14px; color: var(--text-main); display: block;">允许在首页免登录生成短网址</strong>
                 <span style="font-size: 12px; color: var(--text-muted); display: block; margin-top: 4px;">开启后，访客可在系统首页无需输入管理员密码直接粘贴长链接生成短网址；关闭后仅限管理员后台登录生成。</span>
@@ -420,7 +420,7 @@
           </div>
 
           <!-- Password Change Card -->
-          <div class="card-table" style="max-width: 620px; padding: 28px;">
+          <div class="card-table" style="max-width: 620px; padding: 32px;">
             <h3 style="font-size: 18px; font-weight: 700; margin-bottom: 20px;">修改管理员密码</h3>
             <form id="passwordForm" onsubmit="handleChangePassword(event)">
               <div class="form-group">
@@ -448,7 +448,7 @@
   <div class="modal-backdrop" id="generatedResultModal">
     <div class="modal-card" style="max-width: 440px; text-align: center;">
       <div class="modal-header">
-        <h3 style="color: #16a34a; display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%;">
+        <h3 style="color: var(--success); display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%;">
           <span>🎉</span> <span>短网址生成成功！</span>
         </h3>
         <button class="modal-close" onclick="closeModal('generatedResultModal')">&times;</button>
@@ -461,11 +461,11 @@
             目标链接: <span id="resultModalOriginalUrl"></span>
           </div>
           <div style="font-size: 11px; color: var(--text-muted); margin-top: 2px;">
-            短链 Key: <code id="resultModalKey" style="background: #e2e8f0; padding: 2px 6px; border-radius: 4px;"></code>
+            短链 Key: <code id="resultModalKey" style="background: var(--primary-light); color: var(--primary); padding: 3px 10px; border-radius: 999px;"></code>
           </div>
         </div>
 
-        <div id="resultModalCanvas" style="margin: 8px auto; padding: 10px; background: #fff; border-radius: 12px; border: 1px solid #e2e8f0;"></div>
+        <div id="resultModalCanvas" style="margin: 8px auto; padding: 12px; background: #fff; border-radius: var(--radius-md);"></div>
       </div>
       <div class="modal-footer" style="justify-content: center; gap: 10px; flex-wrap: wrap;">
         <button type="button" class="btn btn-primary" onclick="copyText(document.getElementById('resultModalShortUrl').textContent)">📋 再次复制链接</button>
@@ -513,7 +513,7 @@
             </select>
           </div>
 
-          <div id="deviceSplitFields" style="display: none; background: #f8fafc; padding: 16px; border-radius: var(--radius-md); border: 1px solid var(--border-color); margin-bottom: 16px;">
+          <div id="deviceSplitFields" style="display: none; background: var(--bg-main); padding: 20px; border-radius: var(--radius-md); margin-bottom: 16px;">
             <div class="form-group">
               <label class="form-label">Android 设备目标链接</label>
               <input type="url" id="dwzFormAndroid" class="form-input" placeholder="https://...">
@@ -559,7 +559,7 @@
           </div>
 
           <!-- Subcodes Selection in Creation Flow -->
-          <div id="newQunSubcodesWrapper" style="background: #f8fafc; padding: 18px; border-radius: var(--radius-md); border: 1px solid var(--border-color); margin-bottom: 20px;">
+          <div id="newQunSubcodesWrapper" style="background: var(--bg-main); padding: 20px; border-radius: var(--radius-md); margin-bottom: 24px;">
             <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
               <div>
                 <strong style="font-size: 14px;">微信群二维码列表 (按顺序自动轮换)</strong>
@@ -587,7 +587,7 @@
           </div>
 
           <!-- Advanced Strategy Options -->
-          <div style="border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 16px;">
+          <div style="background: var(--bg-main); border-radius: var(--radius-md); padding: 20px;">
             <h4 style="font-size: 14px; font-weight: 700; margin-bottom: 12px; color: var(--text-main);">高级防封与转化策略</h4>
             
             <div style="display: flex; flex-direction: column; gap: 12px;">
@@ -602,7 +602,7 @@
               </label>
             </div>
 
-            <div style="margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--border-color);">
+            <div style="margin-top: 16px; padding-top: 16px;">
               <label style="display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; cursor: pointer; margin-bottom: 8px;">
                 <input type="checkbox" id="qunFormKfStatus">
                 <span>👤 启用群满个人客服二维码兜底</span>
@@ -648,7 +648,7 @@
         <div id="zimaListContainer"></div>
 
         <!-- Add New Subcode Form -->
-        <div style="margin-top: 24px; padding-top: 20px; border-top: 1px dashed var(--border-color);">
+        <div style="margin-top: 24px; padding-top: 8px;">
           <h4 style="font-size: 15px; font-weight: 700; margin-bottom: 14px;">+ 追加新微信群二维码 (直接存入云存储)</h4>
           <form id="addZimaFormDrawer" onsubmit="handleAddZimaInDrawer(event)">
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 14px;">
@@ -695,7 +695,7 @@
         <button class="modal-close" onclick="closeModal('qrModal')">&times;</button>
       </div>
       <div class="modal-body" style="display: flex; flex-direction: column; align-items: center;">
-        <div id="qrModalCanvas" style="margin: 16px auto; padding: 12px; background: #fff; border-radius: 12px; border: 1px solid #e2e8f0;"></div>
+        <div id="qrModalCanvas" style="margin: 16px auto; padding: 14px; background: #fff; border-radius: var(--radius-md);"></div>
         <div id="qrModalLinkText" style="font-size: 12px; color: var(--text-muted); word-break: break-all; margin-top: 8px;"></div>
       </div>
       <div class="modal-footer" style="justify-content: center; gap: 10px; flex-wrap: wrap;">
@@ -741,11 +741,11 @@
   </div>
 
   <!-- Lightbox: Blob Image Preview -->
-  <div id="blobLightbox" onclick="if (event.target === this) closeBlobLightbox()" style="display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.9); z-index: 1200; padding: 40px 20px 28px; flex-direction: column; align-items: center; justify-content: center; gap: 12px;">
-    <button class="btn btn-secondary btn-sm" style="position: absolute; top: 14px; right: 14px; background: rgba(255, 255, 255, 0.15); color: #fff; border-color: rgba(255, 255, 255, 0.3);" onclick="closeBlobLightbox()">✕ 关闭</button>
-    <img id="blobLightboxImg" src="" alt="素材预览" style="max-width: 100%; max-height: 80vh; object-fit: contain; border-radius: 8px; background: #fff; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);">
-    <div id="blobLightboxCaption" style="color: #e2e8f0; font-size: 12px; word-break: break-all; text-align: center; max-width: 90%;"></div>
-    <div id="blobLightboxNote" style="display: none; color: #fde68a; font-size: 13px; line-height: 1.6; max-width: 640px; text-align: center; white-space: pre-wrap; word-break: break-word;"></div>
+  <div id="blobLightbox" onclick="if (event.target === this) closeBlobLightbox()" style="display: none; position: fixed; inset: 0; background: rgba(30, 41, 59, 0.55); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); z-index: 1200; padding: 40px 20px 28px; flex-direction: column; align-items: center; justify-content: center; gap: 14px;">
+    <button class="btn btn-secondary btn-sm" style="position: absolute; top: 16px; right: 16px;" onclick="closeBlobLightbox()">✕ 关闭</button>
+    <img id="blobLightboxImg" src="" alt="素材预览" style="max-width: 100%; max-height: 80vh; object-fit: contain; border-radius: var(--radius-lg); background: #fff; box-shadow: 0 30px 70px rgba(30, 41, 59, 0.35);">
+    <div id="blobLightboxCaption" style="color: #ffffff; font-size: 12px; word-break: break-all; text-align: center; max-width: 90%;"></div>
+    <div id="blobLightboxNote" style="display: none; color: #b45309; background: rgba(255, 251, 235, 0.95); padding: 10px 18px; border-radius: var(--radius-sm); font-size: 13px; line-height: 1.65; max-width: 640px; text-align: center; white-space: pre-wrap; word-break: break-word;"></div>
   </div>
 
   <script src="/console/app.js"></script>
