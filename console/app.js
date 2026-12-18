@@ -1278,6 +1278,7 @@ function renderBlobGallery(list) {
     });
 
     const thumbBox = document.createElement("div");
+    thumbBox.className = "blob-thumb-box";
     thumbBox.style.cssText = "height: 168px; background: var(--bg-main); display: flex; align-items: center; justify-content: center; overflow: hidden; cursor: zoom-in;";
     thumbBox.title = "点击放大查看";
     const img = document.createElement("img");

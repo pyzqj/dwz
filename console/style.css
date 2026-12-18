@@ -1340,9 +1340,14 @@ html, body {
   }
   .section-header > div:last-child {
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
     width: 100%;
     gap: 8px;
+  }
+  .section-header > div:last-child .btn {
+    flex: 1;
+    padding: 10px 8px;
+    font-size: 13px;
   }
   .section-header .btn {
     width: 100%;
@@ -1353,6 +1358,65 @@ html, body {
     border-radius: 20px;
   }
 
+  /* 宽屏卡片在窄屏收敛内边距与外边距 */
+  #tab-overview .card-table,
+  #tab-api .card-table,
+  #tab-settings .card-table {
+    padding: 18px !important;
+    margin-bottom: 20px !important;
+  }
+
+  .content-body {
+    padding: 16px 12px;
+  }
+
+  .quick-generate-box {
+    margin-bottom: 20px;
+  }
+
+  .section-title {
+    font-size: 16px;
+  }
+
+  .metric-card {
+    padding: 16px;
+  }
+
+  .metric-val {
+    font-size: 22px;
+  }
+
+  .upload-dropzone-box {
+    padding: 28px 16px;
+    margin-bottom: 20px;
+  }
+
+  #blobGalleryContainer {
+    gap: 16px !important;
+  }
+
+  .blob-thumb-box {
+    height: 140px !important;
+  }
+
+  .mobile-data-card {
+    padding: 16px;
+  }
+
+  .mobile-card-actions {
+    gap: 6px;
+  }
+
+  .mobile-card-actions .btn {
+    font-size: 11.5px;
+    padding: 9px 2px;
+  }
+
+  .table-scroll-hint {
+    font-size: 11px;
+    padding: 6px 8px;
+  }
+
   /* Modal Mobile Bottom-Sheet with Smooth Up/Down Scroll */
   .modal-backdrop {
     padding: 0 !important;
@@ -1361,8 +1425,8 @@ html, body {
   .modal-card {
     width: 100% !important;
     max-width: 100% !important;
-    height: 90vh !important;
-    max-height: 90vh !important;
+    height: auto !important;
+    max-height: 92vh !important;
     border-bottom-left-radius: 0 !important;
     border-bottom-right-radius: 0 !important;
     border-top-left-radius: 28px !important;
@@ -1386,7 +1450,7 @@ html, body {
   .modal-body {
     padding: 4px 20px 16px !important;
     flex: 1 1 auto !important;
-    max-height: calc(90vh - 120px) !important;
+    max-height: calc(92vh - 150px) !important;
     overflow-y: auto !important;
     -webkit-overflow-scrolling: touch !important;
     touch-action: pan-y !important;

@@ -337,7 +337,8 @@
     .feature-card h3 {
       font-size: 20px;
       font-weight: 600;
-      margin-bottom: 12px;
+      line-height: 1.35;
+      margin-bottom: 10px;
       color: var(--text-main);
     }
 
@@ -360,9 +361,9 @@
     /* Mobile Responsiveness */
     @media (max-width: 768px) {
       .navbar {
-        margin: 14px 14px 0;
-        padding: 12px 16px;
-        border-radius: 20px;
+        margin: 10px 10px 0;
+        padding: 10px 14px;
+        border-radius: 18px;
       }
       .brand span {
         font-size: 14px;
@@ -371,73 +372,120 @@
         gap: 8px;
       }
       .brand img {
-        height: 46px !important;
+        height: 42px !important;
+        padding: 6px;
       }
       .nav-links {
         gap: 8px;
       }
       .nav-links .btn {
-        padding: 9px 14px;
-        font-size: 13px;
+        padding: 9px 12px;
+        font-size: 12.5px;
       }
       .nav-links .btn-outline span {
         display: none;
       }
       .nav-links .btn-outline {
-        padding: 9px 11px;
+        padding: 8px 10px;
       }
       .hero {
-        margin: 40px auto 56px;
-        padding: 0 16px;
+        margin: 28px auto 40px;
+        padding: 0 14px;
+      }
+      .badge-pill {
+        font-size: 12px;
+        padding: 6px 14px;
+        margin-bottom: 18px;
       }
       .hero-title {
-        font-size: 32px;
+        font-size: 30px;
         line-height: 1.25;
       }
       .hero-desc {
-        font-size: 14px;
-        margin-bottom: 24px;
+        font-size: 13.5px;
+        line-height: 1.7;
+        margin-bottom: 20px;
       }
       .home-generate-card {
-        padding: 20px;
-        border-radius: 20px;
+        padding: 16px;
+        border-radius: 18px;
+        margin-bottom: 24px;
       }
       .home-generate-card form {
         flex-direction: column;
+        gap: 8px;
       }
       #homeLongUrl {
         min-width: 100%;
+        padding: 13px 16px;
       }
       .home-generate-card .btn {
         width: 100%;
+        padding: 13px 16px;
+        font-size: 14px;
       }
       .hero-actions {
         flex-direction: column;
         width: 100%;
-        gap: 12px;
+        gap: 10px;
       }
       .hero-actions .btn {
         width: 100%;
+        padding: 14px 20px !important;
+        font-size: 15px !important;
       }
       .features-section {
-        margin-bottom: 64px;
-        padding: 0 16px;
+        margin-bottom: 48px;
+        padding: 0 14px;
+      }
+      /* 背景柔光收敛在视口内，避免移动端横向溢出 */
+      .glow-1 {
+        width: 320px;
+        height: 320px;
+        left: -12%;
+        top: -120px;
+      }
+      .glow-2 {
+        width: 280px;
+        height: 280px;
+        right: 0;
       }
       .features-grid {
         grid-template-columns: 1fr;
         gap: 16px;
       }
       .feature-card {
-        padding: 24px;
-        border-radius: 20px;
+        padding: 20px;
+        border-radius: 18px;
+      }
+      .feature-icon {
+        width: 48px;
+        height: 48px;
+        font-size: 22px;
+        margin-bottom: 14px;
+      }
+      .feature-card h3 {
+        font-size: 18px;
+        line-height: 1.35;
+        margin-bottom: 8px;
+      }
+      .feature-card p {
+        font-size: 13.5px;
+        line-height: 1.7;
       }
       footer {
-        padding: 32px 16px;
+        padding: 28px 14px;
+        font-size: 12.5px;
+        line-height: 1.9;
+      }
+      footer a {
+        white-space: nowrap;
       }
     }
 
     /* 动效减弱偏好 */
-    @media (prefers-reduced-motion: reduce) {      *,
+    @media (prefers-reduced-motion: reduce) {
+      *,
       *::before,
       *::after {
         animation-duration: 0.01ms !important;
